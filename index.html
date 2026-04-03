@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Телефонный справочник</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background: #f0f2f5;
+            padding: 16px;
+            padding-bottom: 80px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            padding: 24px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .search-container {
+            margin-bottom: 16px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            outline: none;
+        }
+        
+        .stats {
+            background: #e3f2fd;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #1976D2;
+            text-align: center;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        
+        .contact-card:active {
+            transform: scale(0.98);
+        }
+        
+        .contact-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        
+        .contact-position {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        
+        .contact-room {
+            color: #2196F3;
+        }
+        
+        .contact-phone {
+            color: #4CAF50;
+            font-weight: 500;
+        }
+        
+        .copy-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        
+        .copy-btn:active {
+            background: #388E3C;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .contact-details {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📞 Телефонный справочник</h1>
+        <p>Актуально на 03.04.2026</p>
+    </div>
+    
+    <div class="search-container">
+        <input type="text" class="search-input" id="searchInput" 
+               placeholder="🔍 Поиск по ФИО, должности, кабинету..." 
+               autocomplete="off">
+    </div>
+    
+    <div class="stats" id="stats">
+        📊 Всего контактов: 110
+    </div>
+    
+    <div id="contactsList">
+
+        <div class="contact-card" data-name="абдрахманова альфия муратовна">
+            <div class="contact-name">Абдрахманова Альфия Муратовна</div>
+            <div class="contact-position">Зав. складом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3016</span>
+                <span class="contact-phone">📞 1387</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1387')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="абрахманова салима салаватовна">
+            <div class="contact-name">Абрахманова Салима Салаватовна</div>
+            <div class="contact-position">Балетмейстер-постановщик</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 4021</span>
+                <span class="contact-phone">📞 1442</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1442')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="аминов ильшат назипович">
+            <div class="contact-name">Аминов Ильшат Назипович</div>
+            <div class="contact-position">Зав. худ.-постановочной частью</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3137</span>
+                <span class="contact-phone">📞 1371</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1371')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="арсланов ильнур кайсарович">
+            <div class="contact-name">Арсланов Ильнур Кайсарович</div>
+            <div class="contact-position">Главный инженер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2059</span>
+                <span class="contact-phone">📞 1203</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1203')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="архив бухгалтерии">
+            <div class="contact-name">Архив бухгалтерии</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3049</span>
+                <span class="contact-phone">📞 1319</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1319')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="ахатов радик мазитович">
+            <div class="contact-name">Ахатов Радик Мазитович</div>
+            <div class="contact-position">Зав. электроосветительным цехом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2086</span>
+                <span class="contact-phone">📞 1255</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1255')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="ахметзянова эльвира эдуардовна">
+            <div class="contact-name">Ахметзянова Эльвира Эдуардовна</div>
+            <div class="contact-position">Специалист по размещению госзаказов</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3042</span>
+                <span class="contact-phone">📞 1361</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1361')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="ахтямова гузель шайдулловна">
+            <div class="contact-name">Ахтямова Гузель Шайдулловна</div>
+            <div class="contact-position">Зам. худрука по упр. персоналом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3028</span>
+                <span class="contact-phone">📞 1310</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1310')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="библиотека нот">
+            <div class="contact-name">Библиотека нот</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 4010</span>
+                <span class="contact-phone">📞 1460</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1460')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="бикчантаев фарид рафкатович">
+            <div class="contact-name">Бикчантаев Фарид Рафкатович</div>
+            <div class="contact-position">Главный режиссер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3085</span>
+                <span class="contact-phone">📞 1331</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1331')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="бикчантаева резеда фагимовна">
+            <div class="contact-name">Бикчантаева Резеда Фагимовна</div>
+            <div class="contact-position">Специалист по снабжению</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3136</span>
+                <span class="contact-phone">📞 1375</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1375')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="вазыхова гульшат тагировна">
+            <div class="contact-name">Вазыхова Гульшат Тагировна</div>
+            <div class="contact-position">Бухгалтер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3046</span>
+                <span class="contact-phone">📞 1379</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1379')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="валиев айрат ильдусович">
+            <div class="contact-name">Валиев Айрат Ильдусович</div>
+            <div class="contact-position">Инженер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2063</span>
+                <span class="contact-phone">📞 1213</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1213')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="видеоаппаратная уз">
+            <div class="contact-name">Видеоаппаратная УЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2012</span>
+                <span class="contact-phone">📞 1270</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1270')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="видеооператорская вз">
+            <div class="contact-name">Видеооператорская ВЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1043</span>
+                <span class="contact-phone">📞 1159</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1159')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="видеоператорская бз">
+            <div class="contact-name">Видеоператорская БЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3156</span>
+                <span class="contact-phone">📞 1395</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1395')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="вилданова зухра рифхатовна">
+            <div class="contact-name">Вилданова Зухра Рифхатовна</div>
+            <div class="contact-position">Ведущий менеджер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3014</span>
+                <span class="contact-phone">📞 1343</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1343')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="волкова фирая содуровна">
+            <div class="contact-name">Волкова Фирая Содуровна</div>
+            <div class="contact-position">Заведующий пошивочного цеха</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 4018</span>
+                <span class="contact-phone">📞 1447</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1447')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="воронин сергей александрович">
+            <div class="contact-name">Воронин Сергей Александрович</div>
+            <div class="contact-position">Инженер по оборудованию</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2064</span>
+                <span class="contact-phone">📞 1214</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1214')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="галеева зухра камилевна">
+            <div class="contact-name">Галеева Зухра Камилевна</div>
+            <div class="contact-position">Админ. отдела по развитию и спецпроектам</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3002</span>
+                <span class="contact-phone">📞 1353</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1353')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="галимова юлдуз данисовна">
+            <div class="contact-name">Галимова Юлдуз Данисовна</div>
+            <div class="contact-position">Зав. костюмерным цехом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3075</span>
+                <span class="contact-phone">📞 3147</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('3147')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="гасимова алия рафисовна">
+            <div class="contact-name">Гасимова Алия Рафисовна</div>
+            <div class="contact-position">Главный админ.</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3024</span>
+                <span class="contact-phone">📞 1347</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1347')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="гимадиев адель ильсурович">
+            <div class="contact-name">Гимадиев Адель Ильсурович</div>
+            <div class="contact-position">IT специалист</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2017</span>
+                <span class="contact-phone">📞 1224</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1224')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="гиматова гульнур фаутовна">
+            <div class="contact-name">Гиматова Гульнур Фаутовна</div>
+            <div class="contact-position">Главный редактор</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3144</span>
+                <span class="contact-phone">📞 1367</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1367')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="гладильная">
+            <div class="contact-name">Гладильная</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1078</span>
+                <span class="contact-phone">📞 1124</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1124')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="грим. оркес. жен.">
+            <div class="contact-name">Грим. Оркес. Жен.</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 67</span>
+                <span class="contact-phone">📞 1013</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1013')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="грим. оркестра">
+            <div class="contact-name">Грим. Оркестра</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 71</span>
+                <span class="contact-phone">📞 1011</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1011')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="евстафьев алексей николаевич">
+            <div class="contact-name">Евстафьев Алексей Николаевич</div>
+            <div class="contact-position">Специалист по охране труда</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3059</span>
+                <span class="contact-phone">📞 1397</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1397')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="елфутина анастасия сергеевна">
+            <div class="contact-name">Елфутина Анастасия Сергеевна</div>
+            <div class="contact-position">Ведущий инженер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3136</span>
+                <span class="contact-phone">📞 1373</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1373')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="жамалутдинов ренат рафикович">
+            <div class="contact-name">Жамалутдинов Ренат Рафикович</div>
+            <div class="contact-position">Инженер механик</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2001</span>
+                <span class="contact-phone">📞 1245</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1245')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="зайниев ильгиз газинурович">
+            <div class="contact-name">Зайниев Ильгиз Газинурович</div>
+            <div class="contact-position">Художественный руководитель</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1302</span>
+                <span class="contact-phone">📞 1303</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1303')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="залялеев марсель марсович">
+            <div class="contact-name">Залялеев Марсель Марсович</div>
+            <div class="contact-position">Зам. худрука по финансам</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3036</span>
+                <span class="contact-phone">📞 1306</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1306')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="замалиева эльвира римовна">
+            <div class="contact-name">Замалиева Эльвира Римовна</div>
+            <div class="contact-position">Бухгалтер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3046</span>
+                <span class="contact-phone">📞 1378</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1378')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="зарипов рафаиль заудятович">
+            <div class="contact-name">Зарипов Рафаиль Заудятович</div>
+            <div class="contact-position">Начальник штата охраны</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2060</span>
+                <span class="contact-phone">📞 1244</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1244')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="звукоаппаратная уз">
+            <div class="contact-name">Звукоаппаратная УЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2009</span>
+                <span class="contact-phone">📞 1269</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1269')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="звукооператорская бз">
+            <div class="contact-name">Звукооператорская БЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3155</span>
+                <span class="contact-phone">📞 1394</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1394')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="звукооператорская вз">
+            <div class="contact-name">Звукооператорская ВЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1042</span>
+                <span class="contact-phone">📞 1157</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1157')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="иван">
+            <div class="contact-name">Иван</div>
+            <div class="contact-position">-</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: -</span>
+                <span class="contact-phone">📞 -</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('-')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="исламов рамазан айратович">
+            <div class="contact-name">Исламов Рамазан Айратович</div>
+            <div class="contact-position">Начальник цеха сценических эффектов, видеопроекций</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2079</span>
+                <span class="contact-phone">📞 1208</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1208')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="кабинет редакторов">
+            <div class="contact-name">Кабинет редакторов</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3139</span>
+                <span class="contact-phone">📞 1368</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1368')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="кабиров айрат тагирович">
+            <div class="contact-name">Кабиров Айрат Тагирович</div>
+            <div class="contact-position">IT специалист</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2017</span>
+                <span class="contact-phone">📞 1222</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1222')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="кадырова гульнур мингараевна">
+            <div class="contact-name">Кадырова Гульнур Мингараевна</div>
+            <div class="contact-position">Администратор</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2084</span>
+                <span class="contact-phone">📞 1273</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1273')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="касса (ресепшн)">
+            <div class="contact-name">Касса (ресепшн)</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: None</span>
+                <span class="contact-phone">📞 1101</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1101')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="киямова лейсан шамилевна">
+            <div class="contact-name">Киямова Лейсан Шамилевна</div>
+            <div class="contact-position">Редактор по репертуару</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3032</span>
+                <span class="contact-phone">📞 1301</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1301')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="комната билетёров">
+            <div class="contact-name">Комната билетёров</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1013</span>
+                <span class="contact-phone">📞 1102</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1102')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="куликов артем владимирович">
+            <div class="contact-name">Куликов Артем Владимирович</div>
+            <div class="contact-position">IT специалист</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2017</span>
+                <span class="contact-phone">📞 1224</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1224')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="курбангалиев марсель зиннурович">
+            <div class="contact-name">Курбангалиев Марсель Зиннурович</div>
+            <div class="contact-position">Начальник гаража</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2038</span>
+                <span class="contact-phone">📞 1257</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1257')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="латыпов ильшат рафаэлевич">
+            <div class="contact-name">Латыпов Ильшат Рафаэлевич</div>
+            <div class="contact-position">Зам. худрука по маркетингу</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3017</span>
+                <span class="contact-phone">📞 1308</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1308')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="лебедева ксения владимировна">
+            <div class="contact-name">Лебедева Ксения Владимировна</div>
+            <div class="contact-position">Специалист по размещению госзаказов</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3042</span>
+                <span class="contact-phone">📞 1362</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1362')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="леушина-царева маргарита андреевна">
+            <div class="contact-name">Леушина-Царева Маргарита Андреевна</div>
+            <div class="contact-position">Артист оркестра</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 4009</span>
+                <span class="contact-phone">📞 1463</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1463')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="лиганова валерия евгеньевна">
+            <div class="contact-name">Лиганова Валерия Евгеньевна</div>
+            <div class="contact-position">Артист оркестра</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 4009</span>
+                <span class="contact-phone">📞 1446</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1446')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="мастерская осветительного цеха">
+            <div class="contact-name">Мастерская осветительного цеха</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2078</span>
+                <span class="contact-phone">📞 1243</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1243')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="монтировочный цех">
+            <div class="contact-name">Монтировочный цех</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 66</span>
+                <span class="contact-phone">📞 1015</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1015')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="муртазина алия радиковна">
+            <div class="contact-name">Муртазина Алия Радиковна</div>
+            <div class="contact-position">Специалист по кадрам</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3025</span>
+                <span class="contact-phone">📞 1313</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1313')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="мухлисова лейсан гумяровна">
+            <div class="contact-name">Мухлисова Лейсан Гумяровна</div>
+            <div class="contact-position">Специалист по размещению госзаказа</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3042</span>
+                <span class="contact-phone">📞 1363</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1363')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="набеева альбина нурисовна">
+            <div class="contact-name">Набеева Альбина Нурисовна</div>
+            <div class="contact-position">Режиссер-постановщик</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3089</span>
+                <span class="contact-phone">📞 1386</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1386')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="нафиков мансур макаримович">
+            <div class="contact-name">Нафиков Мансур Макаримович</div>
+            <div class="contact-position">IT специалист</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2017</span>
+                <span class="contact-phone">📞 1223</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1223')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="нафиков рафис робертович">
+            <div class="contact-name">Нафиков Рафис Робертович</div>
+            <div class="contact-position">Нач. цеха звукоусиления</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2067</span>
+                <span class="contact-phone">📞 1207</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1207')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="николаев олег анатольевич">
+            <div class="contact-name">Николаев Олег Анатольевич</div>
+            <div class="contact-position">Заведующий поделочным цехом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1056</span>
+                <span class="contact-phone">📞 1118</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1118')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="ольхова алсу анваровна">
+            <div class="contact-name">Ольхова Алсу Анваровна</div>
+            <div class="contact-position">Агент по снабжению</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3002</span>
+                <span class="contact-phone">📞 1353</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1353')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="охрана глав. вход">
+            <div class="contact-name">Охрана глав. вход</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: None</span>
+                <span class="contact-phone">📞 1122</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1122')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="охрана служ. вход">
+            <div class="contact-name">Охрана служ. вход</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1061</span>
+                <span class="contact-phone">📞 1121</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1121')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="охрана у лифта">
+            <div class="contact-name">Охрана у лифта</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1045</span>
+                <span class="contact-phone">📞 1147</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1147')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="паськова марина георгиевна">
+            <div class="contact-name">Паськова Марина Георгиевна</div>
+            <div class="contact-position">Заведующая декоративным цехом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1053</span>
+                <span class="contact-phone">📞 1112</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1112')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="раупова гулюса алмазовна">
+            <div class="contact-name">Раупова Гулюса Алмазовна</div>
+            <div class="contact-position">Помощник режиссера</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3090</span>
+                <span class="contact-phone">📞 1334</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1334')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="ризаева фирания разиховна">
+            <div class="contact-name">Ризаева Фирания Разиховна</div>
+            <div class="contact-position">Главный администратор</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3138</span>
+                <span class="contact-phone">📞 1365</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1365')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="саляев айдар салимзянович">
+            <div class="contact-name">Саляев Айдар Салимзянович</div>
+            <div class="contact-position">Главный энергетик</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2001</span>
+                <span class="contact-phone">📞 1245</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1245')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="саттаров рафаэль наильевич">
+            <div class="contact-name">Саттаров Рафаэль Наильевич</div>
+            <div class="contact-position">Инженер по мех.и авт.п/п</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3136</span>
+                <span class="contact-phone">📞 1374</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1374')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сафин исрафил давлетшинович">
+            <div class="contact-name">Сафин Исрафил Давлетшинович</div>
+            <div class="contact-position">Заведующий труппой</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3091</span>
+                <span class="contact-phone">📞 1333</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1333')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сафин камиль исрафилович">
+            <div class="contact-name">Сафин Камиль Исрафилович</div>
+            <div class="contact-position">Художник-конструктор</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3136</span>
+                <span class="contact-phone">📞 1372</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1372')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сафина айгуль тагировна">
+            <div class="contact-name">Сафина Айгуль Тагировна</div>
+            <div class="contact-position">Бухгалтер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3040</span>
+                <span class="contact-phone">📞 1364</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1364')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сафина альбина атласовна">
+            <div class="contact-name">Сафина Альбина Атласовна</div>
+            <div class="contact-position">Зам. главного бухгалтера</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3046</span>
+                <span class="contact-phone">📞 1321</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1321')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сафиуллин фаиль фаритович">
+            <div class="contact-name">Сафиуллин Фаиль Фаритович</div>
+            <div class="contact-position">Зам. худрука</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2023</span>
+                <span class="contact-phone">📞 1311</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1311')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сахибуллин ранис рашидович">
+            <div class="contact-name">Сахибуллин Ранис Рашидович</div>
+            <div class="contact-position">Зам. худрука по зрителю</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3020</span>
+                <span class="contact-phone">📞 1307</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1307')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="светооператорская бз">
+            <div class="contact-name">Светооператорская БЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3154</span>
+                <span class="contact-phone">📞 1393</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1393')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="светооператорская вз">
+            <div class="contact-name">Светооператорская ВЗ</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1041</span>
+                <span class="contact-phone">📞 1158</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1158')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сергеева анастасия федоровна">
+            <div class="contact-name">Сергеева Анастасия Федоровна</div>
+            <div class="contact-position">Зам. главного бухгалтера</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3045</span>
+                <span class="contact-phone">📞 1323</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1323')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сибагатуллин искандер айратович">
+            <div class="contact-name">Сибагатуллин Искандер Айратович</div>
+            <div class="contact-position">Зам. худрука по АХЧ</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3018</span>
+                <span class="contact-phone">📞 1309</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1309')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="скоморохов сергей геннадьевич">
+            <div class="contact-name">Скоморохов Сергей Геннадьевич</div>
+            <div class="contact-position">Главный художник</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3088</span>
+                <span class="contact-phone">📞 1332</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1332')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="соколов данияр мнирович">
+            <div class="contact-name">Соколов Данияр Мнирович</div>
+            <div class="contact-position">Главный дирижер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 4007</span>
+                <span class="contact-phone">📞 1441</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1441')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="столярная мастерская">
+            <div class="contact-name">Столярная мастерская</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1057</span>
+                <span class="contact-phone">📞 1116</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1116')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="сунгатуллина гулуся гумаровна">
+            <div class="contact-name">Сунгатуллина Гулуся Гумаровна</div>
+            <div class="contact-position">Менеджер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3039</span>
+                <span class="contact-phone">📞 1324</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1324')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="тимершина алсу камилевна">
+            <div class="contact-name">Тимершина Алсу Камилевна</div>
+            <div class="contact-position">Бухгалтер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3044</span>
+                <span class="contact-phone">📞 1381</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1381')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="тимершина галина глебовна">
+            <div class="contact-name">Тимершина Галина Глебовна</div>
+            <div class="contact-position">Главный бухгалтер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3044</span>
+                <span class="contact-phone">📞 1304</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1304')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="топорова алия равилевна">
+            <div class="contact-name">Топорова Алия Равилевна</div>
+            <div class="contact-position">Администратор отдела по развитию и спецпроектам</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3014</span>
+                <span class="contact-phone">📞 1344</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1344')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="фаттахов ильфат ильшатович">
+            <div class="contact-name">Фаттахов Ильфат Ильшатович</div>
+            <div class="contact-position">Зав. монтировочным цехом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 56</span>
+                <span class="contact-phone">📞 1078</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1078')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="фаттахова гульшат низамовна">
+            <div class="contact-name">Фаттахова Гульшат Низамовна</div>
+            <div class="contact-position">Зав. лит.-драм.частью</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3141</span>
+                <span class="contact-phone">📞 1366</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1366')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="фатхинурова ильсияр захитовна">
+            <div class="contact-name">Фатхинурова Ильсияр Захитовна</div>
+            <div class="contact-position">Главный администратор</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3024</span>
+                <span class="contact-phone">📞 1348</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1348')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="ферапонтова юлия юрьевна">
+            <div class="contact-name">Ферапонтова Юлия Юрьевна</div>
+            <div class="contact-position">Ведущий юрисконсульт</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3035</span>
+                <span class="contact-phone">📞 1351</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1351')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хабиби ринат гашикович">
+            <div class="contact-name">Хабиби Ринат Гашикович</div>
+            <div class="contact-position">Начальник творческо-производственной базы</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2061</span>
+                <span class="contact-phone">📞 1218</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1218')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хабибуллина алсу асхатовна">
+            <div class="contact-name">Хабибуллина Алсу Асхатовна</div>
+            <div class="contact-position">Бухгалтер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3045</span>
+                <span class="contact-phone">📞 1322</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1322')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="халиуллина гульназ илгизовна">
+            <div class="contact-name">Халиуллина Гульназ Илгизовна</div>
+            <div class="contact-position">Экономист</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3041</span>
+                <span class="contact-phone">📞 1358</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1358')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хамидуллина гульназ амировна">
+            <div class="contact-name">Хамидуллина Гульназ Амировна</div>
+            <div class="contact-position">Начальник отдела кадров</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3025</span>
+                <span class="contact-phone">📞 1328</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1328')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хамитов инсаф камилович">
+            <div class="contact-name">Хамитов Инсаф Камилович</div>
+            <div class="contact-position">Начальник рекламно-инф.службы</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3002</span>
+                <span class="contact-phone">📞 1340</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1340')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хасанова гульназ ильгизовна">
+            <div class="contact-name">Хасанова Гульназ Ильгизовна</div>
+            <div class="contact-position">Специалист по маркетингу</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3039</span>
+                <span class="contact-phone">📞 1324</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1324')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хасанова диля ильдаровна">
+            <div class="contact-name">Хасанова Диля Ильдаровна</div>
+            <div class="contact-position">Зав. бутафорским цехом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1050</span>
+                <span class="contact-phone">📞 1113</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1113')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хисматова рашида гаптулхаевна">
+            <div class="contact-name">Хисматова Рашида Гаптулхаевна</div>
+            <div class="contact-position">Зав.гримерным цехом</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3122</span>
+                <span class="contact-phone">📞 1382</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1382')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хисматуллина наиля назиповна">
+            <div class="contact-name">Хисматуллина Наиля Назиповна</div>
+            <div class="contact-position">Бухгалтер</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3046</span>
+                <span class="contact-phone">📞 1380</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1380')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="хусаинова гульнара илдусовна">
+            <div class="contact-name">Хусаинова Гульнара Илдусовна</div>
+            <div class="contact-position">Юрисконсульт</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3041</span>
+                <span class="contact-phone">📞 1357</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1357')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="цех звукоусиления">
+            <div class="contact-name">Цех звукоусиления</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2069</span>
+                <span class="contact-phone">📞 1204</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1204')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="цех осветителный">
+            <div class="contact-name">Цех осветителный</div>
+            <div class="contact-position">None</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2071</span>
+                <span class="contact-phone">📞 1216</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1216')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="шавалеева рамиля наилевна">
+            <div class="contact-name">Шавалеева Рамиля Наилевна</div>
+            <div class="contact-position">Начальник службы обслуживания здания</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2003</span>
+                <span class="contact-phone">📞 1284</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1284')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="шайхутдинова адиля рафиковна">
+            <div class="contact-name">Шайхутдинова Адиля Рафиковна</div>
+            <div class="contact-position">Главный админ.</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3024</span>
+                <span class="contact-phone">📞 1346</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1346')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="шакирзянова луара галимзяновна">
+            <div class="contact-name">Шакирзянова Луара Галимзяновна</div>
+            <div class="contact-position">Зав. музеем</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2020</span>
+                <span class="contact-phone">📞 1239</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1239')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="шакирова гульнара ришатовна">
+            <div class="contact-name">Шакирова Гульнара Ришатовна</div>
+            <div class="contact-position">Библиотекарь</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3113</span>
+                <span class="contact-phone">📞 1352</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1352')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="шакирова диляра чулпановна">
+            <div class="contact-name">Шакирова Диляра Чулпановна</div>
+            <div class="contact-position">Комн. администраторов1эт.</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 1074</span>
+                <span class="contact-phone">📞 1127</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1127')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="шамсутдинов линар фаридович">
+            <div class="contact-name">Шамсутдинов Линар Фаридович</div>
+            <div class="contact-position">Начальник отдела IT</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 2018</span>
+                <span class="contact-phone">📞 1221</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1221')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="шафигуллина ильсияр рамисовна">
+            <div class="contact-name">Шафигуллина Ильсияр Рамисовна</div>
+            <div class="contact-position">Администратор по работе со зрителями</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3024</span>
+                <span class="contact-phone">📞 1346</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1346')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="якупов ильфир ильшатович">
+            <div class="contact-name">Якупов Ильфир Ильшатович</div>
+            <div class="contact-position">Первый зам. худрука</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3033</span>
+                <span class="contact-phone">📞 1303</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1303')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+        <div class="contact-card" data-name="ярулина венера ильдусовна">
+            <div class="contact-name">Ярулина Венера Ильдусовна</div>
+            <div class="contact-position">Зав.билетными кассами</div>
+            <div class="contact-details">
+                <span class="contact-room">🚪 Кабинет: 3015</span>
+                <span class="contact-phone">📞 1327</span>
+            </div>
+            <button class="copy-btn" onclick="event.stopPropagation(); copyPhone('1327')">
+                📋 Копировать телефон
+            </button>
+        </div>
+
+    </div>
+    
+    <div class="footer">
+        🔄 Обновляется автоматически при запуске на сервере
+    </div>
+
+    <script>
+        // Функция поиска
+        function filterContacts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.contact-card');
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                if (name.includes(query)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            const stats = document.getElementById('stats');
+            if (query === '') {
+                stats.innerHTML = `📊 Всего контактов: ${cards.length}`;
+            } else {
+                stats.innerHTML = `🔍 Найдено: ${visibleCount}`;
+            }
+        }
+        
+        // Функция копирования телефона
+        function copyPhone(phone) {
+            if (!phone || phone === 'Нет телефона') {
+                alert('❌ Нет номера телефона');
+                return;
+            }
+            
+            navigator.clipboard.writeText(phone).then(() => {
+                showToast('✅ Телефон скопирован: ' + phone);
+            }).catch(() => {
+                alert('✅ Телефон: ' + phone);
+            });
+        }
+        
+        // Всплывающее уведомление
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #333;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 30px;
+                font-size: 14px;
+                z-index: 1000;
+                animation: fadeInOut 2s ease;
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+        
+        // Добавляем анимацию
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInOut {
+                0% { opacity: 0; bottom: 20px; }
+                15% { opacity: 1; bottom: 30px; }
+                85% { opacity: 1; bottom: 30px; }
+                100% { opacity: 0; bottom: 20px; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Привязываем поиск
+        document.getElementById('searchInput').addEventListener('input', filterContacts);
+        
+        // Копирование по клику на карточку (кроме кнопки)
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.tagName !== 'BUTTON') {
+                    const phoneElement = this.querySelector('.contact-phone');
+                    const phone = phoneElement.textContent.replace('📞 ', '');
+                    copyPhone(phone);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
